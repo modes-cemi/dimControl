@@ -16,7 +16,7 @@ sampleMesh(mesh, n, shuffle = FALSE)
 \item{n}{Positive integer specifying the total number of points to generate.}
 
 \item{shuffle}{Logical. If \code{TRUE}, randomly shuffles the order of the generated
-points. Default is \code{FALSE}.}
+points. Defaults to \code{FALSE}.}
 }
 \value{
 A numeric matrix with 3 rows and \code{n} columns, where each column represents a sampled

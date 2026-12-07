@@ -34,23 +34,23 @@ findModes(
 
   Positive numeric factor used to adjust the bandwidth. Values greater
   than 1 increase smoothing, whereas values below 1 decrease smoothing.
-  Default is `1`.
+  Defaults to `1`.
 
 - q1:
 
   Numeric value between 0 and 1 specifying the density quantile used to
-  retain the most relevant peaks. Default is `0.95`.
+  retain the most relevant peaks. Defaults to `0.95`.
 
 - plot:
 
   Logical. If `TRUE`, the estimated density and detected modes are
-  plotted. Default is `TRUE`.
+  plotted. Defaults to `TRUE`.
 
 - showRanges:
 
   Logical. If `TRUE`, vertical dashed lines indicating the left and
   right endpoints associated with each detected mode are added to the
-  plot. Default is `FALSE`.
+  plot. Defaults to `FALSE`.
 
 ## Value
 

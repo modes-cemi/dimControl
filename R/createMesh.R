@@ -10,7 +10,7 @@
 #' @param refDim Optional numeric vector of length three specifying the reference
 #' dimensions in the X, Y, and Z directions. If `NULL`, the dimensions are estimated
 #' from the point cloud. Default is `NULL`.
-#' @param addBorder Logical. If `TRUE`, adds a zero-valued layer around the X and
+#' @param addZero Logical. If `TRUE`, adds a zero-valued layer around the X and
 #' Z limits before surface extraction. Default is `FALSE`.
 #' @param lowTol Numeric value used to determine the tolerance for removing
 #' low-density nodes. If `NULL`, it is selected automatically according to `resBin`.
@@ -31,7 +31,7 @@
 #' and high-density weights are truncated before extracting the isosurface with
 #' [misc3d::contour3d()].
 #'
-#' When `addBorder = TRUE`, one zero-valued layer is added on both sides of the X
+#' When `addZero = TRUE`, one zero-valued layer is added on both sides of the X
 #' and Z directions to facilitate surface closure.
 #'
 #' If several disconnected surfaces are generated, they are ordered by number of
@@ -57,12 +57,12 @@
 #'                         a = -0.5, b = 0.5)
 #'
 #' # Reconstruct the mesh using dimensions estimated from the point cloud
-#' mesh <- createMesh(cloud = object, resBin = c(12, 12, 6), addBorder = TRUE,
+#' mesh <- createMesh(cloud = object, resBin = c(12, 12, 6), addZero = TRUE,
 #'                    lowTol = 0.01, trunc = 1.5, level = 0.99)
 #'
 #' # Alternatively, provide the reference dimensions directly
 #' # mesh <- createMesh(cloud = object, resBin = c(12, 12, 6), refDim = c(900, 500, 100),
-#' #                    addBorder = TRUE, lowTol = 0.01, trunc = 1.5, level = 0.99)
+#' #                    addZero = TRUE, lowTol = 0.01, trunc = 1.5, level = 0.99)
 #'
 #' # Represent point cloud and reconstructed mesh side by side
 #' # open3d() # Alternatively, use `legendplot::new3d()` to clear the current device or open a new one
@@ -78,11 +78,11 @@
 #' @export
 createMesh <- function(cloud,
                        resBin = c(4, 4, 2),
-                       refDim = NULL,
-                       addBorder = FALSE,
+                       addZero = TRUE,
                        lowTol = NULL,
                        trunc = 3.5,
                        level = 0.99,
+                       refDim = NULL,
                        coverageTol = 0.99) {
 
   # Convert point cloud to a numeric matrix
@@ -100,8 +100,8 @@ createMesh <- function(cloud,
   if (length(resBin) != 3 || any(resBin <= 0))
     stop("Argument 'resBin' must be a positive numeric vector of length 3")
 
-  if (!is.logical(addBorder) || length(addBorder) != 1)
-    stop("Argument 'addBorder' must be TRUE or FALSE")
+  if (!is.logical(addZero) || length(addZero) != 1)
+    stop("Argument 'addZero' must be TRUE or FALSE")
 
   if (coverageTol <= 0 || coverageTol > 1)
     stop("Argument 'coverageTol' must be greater than 0 and less than or equal to 1")
@@ -121,7 +121,7 @@ createMesh <- function(cloud,
 
   # Add one external zero-valued layer on the four sides:
   # left/right (X) and bottom/top (Z)
-  if (addBorder) {
+  if (addZero) {
     dims <- bin$grid$n
     newDims <- dims + c(2, 0, 2)
 

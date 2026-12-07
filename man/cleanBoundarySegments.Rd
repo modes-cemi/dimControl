@@ -21,13 +21,13 @@ boundary segments.}
 
 \item{excludeVert}{Integer vector or list of integer vectors containing vertex
 indices associated with segments to be excluded. Segments whose two endpoints
-belong to these vertices are removed. Default is \code{NULL}.}
+belong to these vertices are removed. Defaults to \code{NULL}.}
 
 \item{minGroupSize}{Integer. Minimum number of segments required for a connected
-group to be retained. Default is \code{10}.}
+group to be retained. Defaults to \code{10}.}
 
 \item{order}{Logical. Whether to order the cleaned boundary segments according
-to their connectivity. Default is \code{FALSE}.}
+to their connectivity. Defaults to \code{FALSE}.}
 }
 \value{
 Integer 2 x n matrix containing the cleaned and reconnected boundary segments,

@@ -21,19 +21,19 @@ rtnorm(n, mean = 0, sd = 1, a = -Inf, b = Inf)
 
 - mean:
 
-  Mean of the normal distribution. Default is 0.
+  Mean of the normal distribution. Defaults to 0.
 
 - sd:
 
-  Standard deviation of the normal distribution. Default is 1.
+  Standard deviation of the normal distribution. Defaults to 1.
 
 - a:
 
-  Lower truncation point. Default is `-Inf`.
+  Lower truncation point. Defaults to `-Inf`.
 
 - b:
 
-  Upper truncation point. Default is `Inf`.
+  Upper truncation point. Defaults to `Inf`.
 
 - p:
 

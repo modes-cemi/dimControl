@@ -61,6 +61,12 @@ reference:
     contents:
       - Triangular
       - TruncatedNormal
+  - title: Dimensional inspection
+    desc: Functions for dimensional comparison and deviation analysis.
+    contents:
+      - comparePoints
+      - compareSegmentLengths
+      - plotDeviations
 
 
 

@@ -10,7 +10,7 @@
 #' }
 #' @param n Positive integer specifying the total number of points to generate.
 #' @param shuffle Logical. If `TRUE`, randomly shuffles the order of the generated
-#' points. Default is `FALSE`.
+#' points. Defaults to `FALSE`.
 #'
 #' @returns
 #' A numeric matrix with 3 rows and `n` columns, where each column represents a sampled

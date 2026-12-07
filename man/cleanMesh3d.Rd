@@ -10,10 +10,10 @@ cleanMesh3d(mesh, onlyFinite = TRUE, allUsed = TRUE)
 \item{mesh}{\code{mesh3d} object representing the mesh to be cleaned.}
 
 \item{onlyFinite}{Logical. If \code{TRUE}, vertices with non-finite coordinates are
-removed. Default is \code{TRUE}.}
+removed. Defaults to \code{TRUE}.}
 
 \item{allUsed}{Logical. If \code{TRUE}, vertices that are not referenced by any mesh
-element are removed. Default is \code{TRUE}.}
+element are removed. Defaults to \code{TRUE}.}
 }
 \value{
 \code{mesh3d} object with the retained vertices and updated mesh indices.

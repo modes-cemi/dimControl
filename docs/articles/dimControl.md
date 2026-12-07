@@ -177,19 +177,20 @@ point cloud is used to reconstruct a triangular surface. The
 function performs linear binning of the point cloud and generates an
 isosurface using the Marching Cubes algorithm.
 
-In this example, the known CAD dimensions are provided manually through
-the `refDim` argument. These dimensions are used as a reference for the
+In this example, the known CAD dimensions are provided through the
+`refDim` argument. These dimensions are used as a reference for the
 spatial coverage of the reconstructed surface. If `refDim` is not
 provided, the dimensions are estimated directly from the point cloud.
 
-In addition, `addBorder = TRUE` adds zero-valued layers at the
-boundaries of the binning grid in the X and Z directions to facilitate
-surface closure.
+In addition, `addZero = TRUE` adds zero-valued layers at the boundaries
+of the binning grid in the X and Z directions to facilitate surface
+closure.
 
 ``` r
-object <- cloud[component == "object", ]
+object <- cloud[component == "object", ] # Object cloud
+refDim <- apply(boundingBox(cad), 1, diff) # CAD dimensions
 mesh <- createMesh(cloud = object, resBin = c(8, 8, 4), lowTol = 1e-2, trunc = 3, 
-                   refDim = c(900, 500, 100), addBorder = TRUE)
+                   refDim = refDim)
 ```
 
 The resulting triangular mesh represents the reconstructed surface of
@@ -355,6 +356,27 @@ fshade3d(mesh, as.factor(component), legend.lab = "Component", legend.zoom = 1,
 
 ![](dimControl_files/figure-html/show-classified-components-1.png)
 
+## Vertical alignment
+
+The reconstructed surface may exhibit geometric deviations from the
+original CAD model due to the discretisation of the point cloud and the
+isosurface reconstruction process. These deviations may be more
+pronounced when using a coarse binning grid.
+
+To establish a common vertical reference, the reconstructed mesh is
+translated along the Z axis using the median Z coordinate of the
+barycentres of the base triangles. This provides a robust estimate of
+the base height.
+
+``` r
+orig_z <- median(bary[isBase, 3])
+mesh <- translate3d(mesh, 0, 0, -orig_z)
+bary[, 3] <- bary[, 3] - orig_z
+```
+
+This translation preserves the shape and dimensions of the reconstructed
+mesh.
+
 ## Boundary extraction and processing
 
 The functions presented in this section can be used to extract and
@@ -376,7 +398,7 @@ baseMesh <- mesh
 baseMesh$it <- mesh$it[ , component == "base"]
 
 # Extract the original boundary vertex indices
-iBoundary <- getBoundarySegments(mesh = baseMesh, simplify = FALSE)
+iBoundary <- getBoundarySegments(baseMesh)
 ```
 
 The extracted boundary is shown below. In this example, it also contains
@@ -385,7 +407,7 @@ reinforcements.
 
 ``` r
 shade3d(baseMesh, col = "lightgray", alpha = 0.4)
-shade3d(mesh3d(vertices = baseMesh$vb, segments = iBoundary), col = "red")
+shade3d(mesh3d(vertices = baseMesh$vb, segments = iBoundary), lwd = 3, col = "red")
 ```
 
 ![](dimControl_files/figure-html/show-original-base-boundary-1.png)
@@ -424,7 +446,7 @@ The resulting cleaned and ordered boundary is shown below.
 
 ``` r
 shade3d(baseMesh, col = "lightgray", alpha = 0.4)
-shade3d(mesh3d(vertices = baseMesh$vb, segments = iBoundary), col = "red")
+shade3d(mesh3d(vertices = baseMesh$vb, segments = iBoundary), lwd = 3, col = "red")
 ```
 
 ![](dimControl_files/figure-html/show-clean-base-boundary-1.png)
@@ -455,6 +477,11 @@ iCorner <- detectCorners(boundaryXY)
 
 # Extract the corresponding mesh vertex indices
 iCornerVertices <- iBoundaryVertices[iCorner]
+
+# Extract mesh corner coordinates
+corners <- baseMesh$vb[1:3, iBoundaryVertices[iCorner]]
+rownames(corners) <- c("X", "Y", "Z")
+colnames(corners) <- names(iCorner)
 ```
 
 The vector `iCorner` contains the positions of the four corners in the
@@ -463,8 +490,8 @@ corresponding vertex indices in the original mesh.
 
 ``` r
 shade3d(baseMesh, col = "lightgray", alpha = 0.4)
-shade3d(mesh3d(vertices = baseMesh$vb, segments = iBoundary), col = "red")
-points3d(t(baseMesh$vb[1:3, iCornerVertices]), size = 8)
+shade3d(mesh3d(vertices = baseMesh$vb, segments = iBoundary), lwd = 3, col = "red")
+points3d(t(corners), size = 9)
 ```
 
 ![](dimControl_files/figure-html/show-base-corners-1.png)
@@ -497,10 +524,10 @@ colors.
 
 ``` r
 shade3d(baseMesh, col = "lightgray", alpha = 0.4)
-color <- c("red", "blue", "green", "orange")
+color <- c("red", "blue", "green", "darkviolet")
 for (i in seq_len(4)) {
   shade3d(mesh3d(vertices = baseMesh$vb, segments = boundarySides[[i]]),
-                 col = color[i], lwd = 4)
+                 col = color[i], lwd = 3)
 }
 ```
 
@@ -509,104 +536,84 @@ for (i in seq_len(4)) {
 ## Dimensional inspection results
 
 The reconstructed mesh can be used to evaluate the dimensions of the
-base against the reference CAD model. In this example, the nominal CAD
-dimensions are known, and all coordinates and lengths are expressed in
-millimetres (mm).
+base against the reference CAD model. All coordinates and lengths are
+expressed in millimetres (mm).
 
-### Corner coordinate comparison
+### Point coordinate comparison
 
-The coordinates of the four identified corners are compared with their
-nominal positions in the CAD model. The differences are calculated as
-the reconstructed mesh coordinates minus the CAD coordinates.
+The nominal coordinates of the four base corners are obtained directly
+from the CAD model using
+[`detectCorners()`](https://modes-cemi.github.io/dimControl/reference/detectCorners.md).
+After vertical alignment, the reconstructed and nominal corner
+coordinates are compared using
+[`comparePoints()`](https://modes-cemi.github.io/dimControl/reference/comparePoints.md),
+which computes the coordinate differences (DX, DY and DZ) as the
+reconstructed mesh coordinates minus the CAD coordinates, as well as the
+Euclidean distance between each pair of corresponding points.
 
 ``` r
-# Extract mesh corner coordinates
-coord <- baseMesh$vb[1:3, iCornerVertices]
-rownames(coord) <- c("X", "Y", "Z")
-colnames(coord) <- names(iCorner)
+# Detect nominal CAD corners
+cadVertices <- asEuclidean2(cad$vb)
+iCornerCAD <- detectCorners(t(cadVertices[1:2, ]))
+cornerCAD <- cadVertices[, iCornerCAD]
+colnames(cornerCAD) <- names(iCornerCAD)
 
-# Define nominal CAD coordinates
-cornerCAD <- rbind(
-  X = c(A = 0, B = 900, C = 900, D = 0),
-  Y = c(A = 0, B = 0, C = 500, D = 500),
-  Z = c(A = 0, B = 0, C = 0, D = 0)
-)
+# Compare point coordinates
+deviations <- comparePoints(corners, cornerCAD)
 
-# Compare CAD and mesh coordinates
-cornerTable <- data.frame(
-  Corner = colnames(coord),
-  X_CAD = cornerCAD["X", ],
-  Y_CAD = cornerCAD["Y", ],
-  Z_CAD = cornerCAD["Z", ],
-  X_Mesh = coord["X", ],
-  Y_Mesh = coord["Y", ],
-  Z_Mesh = coord["Z", ],
-  DX = coord["X", ] - cornerCAD["X", ],
-  DY = coord["Y", ] - cornerCAD["Y", ],
-  DZ = coord["Z", ] - cornerCAD["Z", ],
-  row.names = NULL
-)
-
-knitr::kable(cornerTable, digits = 3, 
-             caption = "Comparison of CAD and mesh corner coordinates (mm).")
+knitr::kable(deviations, digits = 3,
+             caption = "Coordinate deviations and Euclidean distances (mm).")
 ```
 
-| Corner | X_CAD | Y_CAD | Z_CAD |  X_Mesh |  Y_Mesh | Z_Mesh |     DX |     DY |    DZ |
-|:-------|------:|------:|------:|--------:|--------:|-------:|-------:|-------:|------:|
-| A      |     0 |     0 |     0 |  -0.346 |  -0.476 |  3.708 | -0.346 | -0.476 | 3.708 |
-| B      |   900 |     0 |     0 | 900.301 |  -0.476 |  3.708 |  0.301 | -0.476 | 3.708 |
-| C      |   900 |   500 |     0 | 900.301 | 500.323 |  3.708 |  0.301 |  0.323 | 3.708 |
-| D      |     0 |   500 |     0 |  -0.346 | 500.323 |  3.708 | -0.346 |  0.323 | 3.708 |
+| Point |     DX |     DY |     DZ | Distance |
+|:------|-------:|-------:|-------:|---------:|
+| A     | -0.346 | -0.476 | -0.042 |    0.590 |
+| B     |  0.301 | -0.476 | -0.042 |    0.565 |
+| C     |  0.301 |  0.323 | -0.042 |    0.444 |
+| D     | -0.346 |  0.323 | -0.042 |    0.475 |
 
-Comparison of CAD and mesh corner coordinates (mm).
+Coordinate deviations and Euclidean distances (mm).
 
-The reconstructed base is approximately 3.708 mm above the CAD plane (Z
-= 0). This difference may be caused by the reconstruction process.
+The coordinate deviations along the X, Y and Z axes are plotted using
+[`plotDeviations()`](https://modes-cemi.github.io/dimControl/reference/plotDeviations.md).
 
 ``` r
-# Corner deviations 
-cornerDeviations <- cornerTable[, c("Corner", "DX", "DY", "DZ")]
-
-# Plot corner coordinate deviations
-ggplot2::ggplot(
-  tidyr::pivot_longer(cornerDeviations, DX:DZ),
-  ggplot2::aes(x = Corner, y = value, fill = name)
-) +
-  ggplot2::geom_col(position = "dodge") +
-  ggplot2::geom_hline(yintercept = 0) +
-  ggplot2::scale_fill_manual(values = c("steelblue", "orange", "seagreen")) +
+plotDeviations(deviations, id = "Point", variables = c("DX", "DY", "DZ")) +
   ggplot2::labs(
     title = "Corner coordinate deviations",
     x = "Corner",
     y = "Deviation (mm)",
     fill = "Coordinate"
-  ) +
-  ggplot2::theme_minimal()
+  )
 ```
 
-![](dimControl_files/figure-html/plot-corner-deviations-1.png)
+![](dimControl_files/figure-html/plot-point-deviations-1.png)
+
+After vertical alignment, the four reconstructed corners lie
+approximately 0.042 mm below their nominal CAD positions. The deviations
+along the X and Y axes indicate a slight expansion of the reconstructed
+base relative to the nominal CAD geometry.
 
 ### Base dimensions
 
-The lengths of the four sides are calculated as the Euclidean distances
-between adjacent corners using
-[`euclideanDistance()`](https://modes-cemi.github.io/dimControl/reference/euclideanDistance.md).
-These lengths are compared with the known nominal CAD dimensions.
+The lengths of the four sides of the base are compared using
+[`compareSegmentLengths()`](https://modes-cemi.github.io/dimControl/reference/compareSegmentLengths.md).
+The function computes the Euclidean distance between the endpoints of
+each side in both the reconstructed mesh and the reference CAD model.
+Length differences are calculated by subtracting the nominal CAD lengths
+from the reconstructed lengths.
 
 ``` r
-# Calculate the side lengths
-AB <- euclideanDistance(coord[, "B"] - coord[, "A"])
-BC <- euclideanDistance(coord[, "C"] - coord[, "B"])
-CD <- euclideanDistance(coord[, "D"] - coord[, "C"])
-DA <- euclideanDistance(coord[, "A"] - coord[, "D"])
-
-# Compare mesh and CAD dimensions
-baseDimensions <- data.frame(
-  Side = c("AB", "BC", "CD", "DA"),
-  Mesh = c(AB, BC, CD, DA),
-  CAD = c(900, 500, 900, 500),
-  Difference = c(AB, BC, CD, DA) - c(900, 500, 900, 500)
+# Define base sides
+segments <- rbind(
+  AB = c("A", "B"),
+  BC = c("B", "C"),
+  CD = c("C", "D"),
+  DA = c("D", "A")
 )
+
+# Compare side lengths
+baseDimensions <- compareSegmentLengths(corners, cornerCAD, segments)
 
 knitr::kable(baseDimensions, digits = 3,
   col.names = c("Side", "Mesh (mm)", "CAD (mm)", "Difference (mm)"),
@@ -626,24 +633,23 @@ Comparison of mesh and nominal CAD dimensions.
 Positive differences indicate dimensions larger than the nominal CAD
 values, whereas negative differences indicate smaller dimensions.
 
+The side length deviations are plotted using
+[`plotDeviations()`](https://modes-cemi.github.io/dimControl/reference/plotDeviations.md).
+
 ``` r
-# Plot side length deviations
-ggplot2::ggplot(baseDimensions,
-                ggplot2::aes(x = Side, y = Difference)) +
-  ggplot2::geom_col(fill = "steelblue", width = 0.6) +
-  ggplot2::geom_text(
-    ggplot2::aes(label = sprintf("%+.3f", Difference)),
-    vjust = -0.5
-  ) +
+plotDeviations(baseDimensions, id = "Segment", variables = "Difference") +
   ggplot2::labs(
     title = "Side length deviations from the CAD model",
     x = "Side",
     y = "Length deviation (mm)"
-  ) +
-  ggplot2::theme_minimal()
+  )
 ```
 
 ![](dimControl_files/figure-html/plot-dimensional-deviations-1.png)
+
+All four sides of the reconstructed base are slightly longer than their
+nominal CAD counterparts, with deviations of approximately 0.647 mm
+along the X axis and 0.800 mm along the Y axis.
 
 ## Further help
 

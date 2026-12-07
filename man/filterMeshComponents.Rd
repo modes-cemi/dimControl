@@ -11,7 +11,7 @@ filterMeshComponents(comps, minSize = 1000)
 returned by \code{\link[=splitTrianglesInd]{splitTrianglesInd()}}.}
 
 \item{minSize}{Minimum number of triangles required to retain a component. If
-\code{NULL}, all components are retained. Default is \code{1000}.}
+\code{NULL}, all components are retained. Defaults to \code{1000}.}
 }
 \value{
 Integer vector containing the indices of the retained triangles.

@@ -4,17 +4,18 @@
 \alias{getBoundarySegments}
 \title{Extract the boundary of a 3D mesh}
 \usage{
-getBoundarySegments(mesh, returnMesh = FALSE, simplify = TRUE)
+getBoundarySegments(mesh, returnMesh = FALSE, clean = returnMesh)
 }
 \arguments{
 \item{mesh}{\code{mesh3d} object representing the 3D mesh.}
 
 \item{returnMesh}{Logical. If \code{TRUE}, returns a \code{mesh3d} object containing the
 boundary segments. If \code{FALSE}, returns a matrix containing the corresponding vertex
-indices. Default is \code{FALSE}.}
+indices. Defaults to \code{FALSE}.}
 
-\item{simplify}{Logical. If \code{TRUE} and \code{returnMesh = TRUE}, removes unused vertices
-from the resulting boundary mesh using \code{\link[=cleanMesh3d]{cleanMesh3d()}}. Default is \code{TRUE}.}
+\item{clean}{Logical. If \code{TRUE}, removes unused vertices from the resulting boundary
+mesh using \code{\link[=cleanMesh3d]{cleanMesh3d()}}. Defaults to the value of \code{returnMesh}. Only used
+when \code{returnMesh = TRUE}.}
 }
 \value{
 Integer 2 x n matrix containing the vertex indices of the boundary segments if
@@ -34,7 +35,7 @@ Their frequencies are then counted, and edges appearing only once are identified
 as boundary edges.
 
 If \code{returnMesh = TRUE}, the boundary edges are returned as segments of a \code{mesh3d}
-object. If \code{simplify = TRUE}, unused vertices are removed from the resulting mesh
+object. If \code{clean = TRUE}, unused vertices are removed from the resulting mesh
 using \code{\link[=cleanMesh3d]{cleanMesh3d()}}.
 }
 \examples{

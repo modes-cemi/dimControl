@@ -72,3 +72,14 @@ simulated 3D point clouds.
   [`qtnorm()`](https://modes-cemi.github.io/dimControl/reference/TruncatedNormal.md)
   [`rtnorm()`](https://modes-cemi.github.io/dimControl/reference/TruncatedNormal.md)
   : Truncated normal distribution
+
+## Dimensional inspection
+
+Functions for dimensional comparison and deviation analysis.
+
+- [`comparePoints()`](https://modes-cemi.github.io/dimControl/reference/comparePoints.md)
+  : Compare 3D point coordinates
+- [`compareSegmentLengths()`](https://modes-cemi.github.io/dimControl/reference/compareSegmentLengths.md)
+  : Compare segment lengths
+- [`plotDeviations()`](https://modes-cemi.github.io/dimControl/reference/plotDeviations.md)
+  : Plot deviations

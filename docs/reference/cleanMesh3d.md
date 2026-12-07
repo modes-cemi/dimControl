@@ -18,12 +18,12 @@ cleanMesh3d(mesh, onlyFinite = TRUE, allUsed = TRUE)
 - onlyFinite:
 
   Logical. If `TRUE`, vertices with non-finite coordinates are removed.
-  Default is `TRUE`.
+  Defaults to `TRUE`.
 
 - allUsed:
 
   Logical. If `TRUE`, vertices that are not referenced by any mesh
-  element are removed. Default is `TRUE`.
+  element are removed. Defaults to `TRUE`.
 
 ## Value
 

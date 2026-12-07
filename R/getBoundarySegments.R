@@ -6,9 +6,10 @@
 #' @param mesh `mesh3d` object representing the 3D mesh.
 #' @param returnMesh Logical. If `TRUE`, returns a `mesh3d` object containing the
 #' boundary segments. If `FALSE`, returns a matrix containing the corresponding vertex
-#' indices. Default is `FALSE`.
-#' @param simplify Logical. If `TRUE` and `returnMesh = TRUE`, removes unused vertices
-#' from the resulting boundary mesh using [cleanMesh3d()]. Default is `TRUE`.
+#' indices. Defaults to `FALSE`.
+#' @param clean Logical. If `TRUE`, removes unused vertices from the resulting boundary
+#' mesh using [cleanMesh3d()]. Defaults to the value of `returnMesh`. Only used
+#' when `returnMesh = TRUE`.
 #'
 #' @returns
 #' Integer 2 x n matrix containing the vertex indices of the boundary segments if
@@ -24,7 +25,7 @@
 #' as boundary edges.
 #'
 #' If `returnMesh = TRUE`, the boundary edges are returned as segments of a `mesh3d`
-#' object. If `simplify = TRUE`, unused vertices are removed from the resulting mesh
+#' object. If `clean = TRUE`, unused vertices are removed from the resulting mesh
 #' using [cleanMesh3d()].
 #'
 #' @seealso [rgl::getBoundary3d()], [cleanMesh3d()]
@@ -51,7 +52,7 @@
 #' title3d("Boundary", level = 4)
 #'
 #' @export
-getBoundarySegments <- function(mesh, returnMesh = FALSE, simplify = TRUE) {
+getBoundarySegments <- function(mesh, returnMesh = FALSE, clean = returnMesh) {
 
   # Validate the input mesh
   if (!inherits(mesh, "mesh3d"))
@@ -97,7 +98,7 @@ getBoundarySegments <- function(mesh, returnMesh = FALSE, simplify = TRUE) {
   # Return a mesh3d object if requested
   if (returnMesh) {
     result <- rgl::mesh3d(vertices = mesh$vb, segments = boundary)
-    if (simplify)
+    if (clean)
       result <- cleanMesh3d(result)
     return(result)
   }

@@ -86,10 +86,10 @@ rtri <- function (n, min = 0, max = 1, mode = (min + max)/2) {
 #' @param x Numeric vector of values at which the density is evaluated.
 #' @param p Numeric vector of probabilities.
 #' @param n Number of observations to generate.
-#' @param mean Mean of the normal distribution. Default is 0.
-#' @param sd Standard deviation of the normal distribution. Default is 1.
-#' @param a Lower truncation point. Default is `-Inf`.
-#' @param b Upper truncation point. Default is `Inf`.
+#' @param mean Mean of the normal distribution. Defaults to 0.
+#' @param sd Standard deviation of the normal distribution. Defaults to 1.
+#' @param a Lower truncation point. Defaults to `-Inf`.
+#' @param b Upper truncation point. Defaults to `Inf`.
 #'
 #' @return
 #' `dtnorm()` returns the density evaluated at `x`.

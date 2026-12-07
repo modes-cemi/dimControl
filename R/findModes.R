@@ -9,14 +9,14 @@
 #' method supported by [stats::density()] can also be supplied.
 #' @param adjust Positive numeric factor used to adjust the bandwidth. Values
 #' greater than 1 increase smoothing, whereas values below 1 decrease smoothing.
-#' Default is `1`.
+#' Defaults to `1`.
 #' @param q1 Numeric value between 0 and 1 specifying the density quantile used
-#' to retain the most relevant peaks. Default is `0.95`.
+#' to retain the most relevant peaks. Defaults to `0.95`.
 #' @param plot Logical. If `TRUE`, the estimated density and detected modes are
-#' plotted. Default is `TRUE`.
+#' plotted. Defaults to `TRUE`.
 #' @param showRanges Logical. If `TRUE`, vertical dashed lines indicating the left
 #' and right endpoints associated with each detected mode are added to the plot.
-#' Default is `FALSE`.
+#' Defaults to `FALSE`.
 #'
 #' @returns
 #' Numeric matrix with one row per detected mode and three columns: `left`, `mode`,

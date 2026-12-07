@@ -5,9 +5,9 @@
 #'
 #' @param mesh `mesh3d` object representing the mesh to be cleaned.
 #' @param onlyFinite Logical. If `TRUE`, vertices with non-finite coordinates are
-#' removed. Default is `TRUE`.
+#' removed. Defaults to `TRUE`.
 #' @param allUsed Logical. If `TRUE`, vertices that are not referenced by any mesh
-#' element are removed. Default is `TRUE`.
+#' element are removed. Defaults to `TRUE`.
 #'
 #' @returns
 #' `mesh3d` object with the retained vertices and updated mesh indices.

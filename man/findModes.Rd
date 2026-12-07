@@ -22,17 +22,17 @@ method supported by \code{\link[stats:density]{stats::density()}} can also be su
 
 \item{adjust}{Positive numeric factor used to adjust the bandwidth. Values
 greater than 1 increase smoothing, whereas values below 1 decrease smoothing.
-Default is \code{1}.}
+Defaults to \code{1}.}
 
 \item{q1}{Numeric value between 0 and 1 specifying the density quantile used
-to retain the most relevant peaks. Default is \code{0.95}.}
+to retain the most relevant peaks. Defaults to \code{0.95}.}
 
 \item{plot}{Logical. If \code{TRUE}, the estimated density and detected modes are
-plotted. Default is \code{TRUE}.}
+plotted. Defaults to \code{TRUE}.}
 
 \item{showRanges}{Logical. If \code{TRUE}, vertical dashed lines indicating the left
 and right endpoints associated with each detected mode are added to the plot.
-Default is \code{FALSE}.}
+Defaults to \code{FALSE}.}
 }
 \value{
 Numeric matrix with one row per detected mode and three columns: \code{left}, \code{mode},

@@ -16,13 +16,13 @@ rtnorm(n, mean = 0, sd = 1, a = -Inf, b = Inf)
 \arguments{
 \item{x}{Numeric vector of values at which the density is evaluated.}
 
-\item{mean}{Mean of the normal distribution. Default is 0.}
+\item{mean}{Mean of the normal distribution. Defaults to 0.}
 
-\item{sd}{Standard deviation of the normal distribution. Default is 1.}
+\item{sd}{Standard deviation of the normal distribution. Defaults to 1.}
 
-\item{a}{Lower truncation point. Default is \code{-Inf}.}
+\item{a}{Lower truncation point. Defaults to \code{-Inf}.}
 
-\item{b}{Upper truncation point. Default is \code{Inf}.}
+\item{b}{Upper truncation point. Defaults to \code{Inf}.}
 
 \item{p}{Numeric vector of probabilities.}
 

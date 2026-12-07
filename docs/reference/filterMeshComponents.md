@@ -20,7 +20,7 @@ filterMeshComponents(comps, minSize = 1000)
 - minSize:
 
   Minimum number of triangles required to retain a component. If `NULL`,
-  all components are retained. Default is `1000`.
+  all components are retained. Defaults to `1000`.
 
 ## Value
 

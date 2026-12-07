@@ -6,7 +6,7 @@
 #' @param comps List of integer vectors containing triangle indices, typically
 #' returned by [splitTrianglesInd()].
 #' @param minSize Minimum number of triangles required to retain a component. If
-#' `NULL`, all components are retained. Default is `1000`.
+#' `NULL`, all components are retained. Defaults to `1000`.
 #'
 #' @returns
 #' Integer vector containing the indices of the retained triangles.

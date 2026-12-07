@@ -19,10 +19,6 @@ determines an approximate interval associated with each detected mode."></head><
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/dimControl.html">Get started</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/dimControl2.html">3D geometric processing for dimensional control with dimControl 2</a></li>
-  </ul></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/modes-cemi/dimControl/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
@@ -73,23 +69,23 @@ method supported by <code><a href="https://rdrr.io/r/stats/density.html" class="
 <dt id="arg-adjust">adjust<a class="anchor" aria-label="anchor" href="#arg-adjust"></a></dt>
 <dd><p>Positive numeric factor used to adjust the bandwidth. Values
 greater than 1 increase smoothing, whereas values below 1 decrease smoothing.
-Default is <code>1</code>.</p></dd>
+Defaults to <code>1</code>.</p></dd>
 
 
 <dt id="arg-q-">q1<a class="anchor" aria-label="anchor" href="#arg-q-"></a></dt>
 <dd><p>Numeric value between 0 and 1 specifying the density quantile used
-to retain the most relevant peaks. Default is <code>0.95</code>.</p></dd>
+to retain the most relevant peaks. Defaults to <code>0.95</code>.</p></dd>
 
 
 <dt id="arg-plot">plot<a class="anchor" aria-label="anchor" href="#arg-plot"></a></dt>
 <dd><p>Logical. If <code>TRUE</code>, the estimated density and detected modes are
-plotted. Default is <code>TRUE</code>.</p></dd>
+plotted. Defaults to <code>TRUE</code>.</p></dd>
 
 
 <dt id="arg-showranges">showRanges<a class="anchor" aria-label="anchor" href="#arg-showranges"></a></dt>
 <dd><p>Logical. If <code>TRUE</code>, vertical dashed lines indicating the left
 and right endpoints associated with each detected mode are added to the plot.
-Default is <code>FALSE</code>.</p></dd>
+Defaults to <code>FALSE</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

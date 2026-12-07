@@ -28,7 +28,7 @@ sampleMesh(mesh, n, shuffle = FALSE)
 - shuffle:
 
   Logical. If `TRUE`, randomly shuffles the order of the generated
-  points. Default is `FALSE`.
+  points. Defaults to `FALSE`.
 
 ## Value
 

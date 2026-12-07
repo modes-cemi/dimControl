@@ -25,7 +25,9 @@ Imports:
     npsp,
     FNN,
     truncnorm,
-    stats
+    stats,
+    tidyselect,
+    rlang
 Suggests:
     legendplot,
     knitr,

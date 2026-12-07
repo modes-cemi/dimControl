@@ -7,11 +7,11 @@
 createMesh(
   cloud,
   resBin = c(4, 4, 2),
-  refDim = NULL,
-  addBorder = FALSE,
+  addZero = TRUE,
   lowTol = NULL,
   trunc = 3.5,
   level = 0.99,
+  refDim = NULL,
   coverageTol = 0.99
 )
 }
@@ -22,11 +22,7 @@ Y, and Z coordinates of the point cloud.}
 \item{resBin}{Numeric vector of length three defining the approximate binning
 resolution in the X, Y, and Z directions. Default is \code{c(4, 4, 2)}.}
 
-\item{refDim}{Optional numeric vector of length three specifying the reference
-dimensions in the X, Y, and Z directions. If \code{NULL}, the dimensions are estimated
-from the point cloud. Default is \code{NULL}.}
-
-\item{addBorder}{Logical. If \code{TRUE}, adds a zero-valued layer around the X and
+\item{addZero}{Logical. If \code{TRUE}, adds a zero-valued layer around the X and
 Z limits before surface extraction. Default is \code{FALSE}.}
 
 \item{lowTol}{Numeric value used to determine the tolerance for removing
@@ -38,6 +34,10 @@ is \code{3.5}.}
 
 \item{level}{Numeric value used to define the isosurface extraction level.
 Default is \code{0.99}.}
+
+\item{refDim}{Optional numeric vector of length three specifying the reference
+dimensions in the X, Y, and Z directions. If \code{NULL}, the dimensions are estimated
+from the point cloud. Default is \code{NULL}.}
 
 \item{coverageTol}{Numeric value between 0 and 1 defining the minimum spatial
 coverage required relative to the reference dimensions. Default is \code{0.99}.}
@@ -55,7 +55,7 @@ coordinates are obtained with \code{\link[npsp:coordvalues]{npsp::coordvalues()}
 and high-density weights are truncated before extracting the isosurface with
 \code{\link[misc3d:contour3d]{misc3d::contour3d()}}.
 
-When \code{addBorder = TRUE}, one zero-valued layer is added on both sides of the X
+When \code{addZero = TRUE}, one zero-valued layer is added on both sides of the X
 and Z directions to facilitate surface closure.
 
 If several disconnected surfaces are generated, they are ordered by number of
@@ -79,12 +79,12 @@ object <- simulateCloud(mesh = cad, n = 1e5, rgen = rtnorm, mean = 0, sd = 0.2,
                         a = -0.5, b = 0.5)
 
 # Reconstruct the mesh using dimensions estimated from the point cloud
-mesh <- createMesh(cloud = object, resBin = c(12, 12, 6), addBorder = TRUE,
+mesh <- createMesh(cloud = object, resBin = c(12, 12, 6), addZero = TRUE,
                    lowTol = 0.01, trunc = 1.5, level = 0.99)
 
 # Alternatively, provide the reference dimensions directly
 # mesh <- createMesh(cloud = object, resBin = c(12, 12, 6), refDim = c(900, 500, 100),
-#                    addBorder = TRUE, lowTol = 0.01, trunc = 1.5, level = 0.99)
+#                    addZero = TRUE, lowTol = 0.01, trunc = 1.5, level = 0.99)
 
 # Represent point cloud and reconstructed mesh side by side
 # open3d() # Alternatively, use `legendplot::new3d()` to clear the current device or open a new one
