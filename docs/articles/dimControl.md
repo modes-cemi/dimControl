@@ -383,7 +383,6 @@ from the `rgl` package.
 ``` r
 orig_z <- median(bary[isBase, 3])
 mesh <- translate3d(mesh, 0, 0, -orig_z)
-bary[, 3] <- bary[, 3] - orig_z
 ```
 
 ## Boundary extraction and processing
@@ -486,6 +485,7 @@ iCorner <- detectCorners(boundaryXY)
 
 # Extract the corresponding mesh vertex indices
 iCornerVertices <- iBoundaryVertices[iCorner]
+names(iCornerVertices) <- names(iCorner)
 
 # Extract mesh corner coordinates
 corners <- baseMesh$vb[1:3, iBoundaryVertices[iCorner]]
@@ -566,6 +566,7 @@ as well as the Euclidean distance between corresponding corners.
 cadVertices <- asEuclidean2(cad$vb)
 iCornerCAD <- detectCorners(t(cadVertices[1:2, ]))
 cornerCAD <- cadVertices[, iCornerCAD]
+rownames(cornerCAD) <- c("X", "Y", "Z")
 colnames(cornerCAD) <- names(iCornerCAD)
 
 # Compare point coordinates

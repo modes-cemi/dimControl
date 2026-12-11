@@ -31,8 +31,8 @@ Authors:
 
 - Olamar Benavente
 
-- Ruben Fernandez-Casal
+- Rubén Fernández-Casal
 
 - Salvador Naya
 
-- Javier Tarrio-Saavedra
+- Javier Tarrío-Saavedra

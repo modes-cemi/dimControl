@@ -38,9 +38,9 @@ Useful links:
 Authors:
 \itemize{
   \item Olamar Benavente
-  \item Ruben Fernandez-Casal
+  \item Rubén Fernández-Casal
   \item Salvador Naya
-  \item Javier Tarrio-Saavedra
+  \item Javier Tarrío-Saavedra
 }
 
 }

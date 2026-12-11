@@ -4,9 +4,9 @@ Version: 0.1.1
 Authors@R: c(
       person("Nataly", "Romaris", , "nataly.romaris@udc.es", role = c("aut", "cre")),
       person("Olamar", "Benavente", role = "aut"),
-      person("Ruben", "Fernandez-Casal", role = "aut"),
+      person("Rubén", "Fernández-Casal", role = "aut"),
       person("Salvador", "Naya", role = "aut"),
-      person("Javier", "Tarrio-Saavedra", role = "aut")
+      person("Javier", "Tarrío-Saavedra", role = "aut")
       )
 Maintainer: Nataly Romaris <nataly.romaris@udc.es>
 Description: Tools for geometric processing, reconstruction, and dimensional 
