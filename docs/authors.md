@@ -21,7 +21,7 @@ Romaris N, Benavente O, Fernandez-Casal R, Naya S, Tarrio-Saavedra J
 (2026). *dimControl: Tools for 3D Geometric Processing and Dimensional
 Analysis*. R package version 0.1.1,
 https://modes-cemi.github.io/dimControl/,
-<https://github.com/modes-cemi/dimControl>.
+<https://github.com/modes-cemi/dimControl/>.
 
     @Manual{,
       title = {dimControl: Tools for 3D Geometric Processing and Dimensional Analysis},
@@ -29,5 +29,5 @@ https://modes-cemi.github.io/dimControl/,
       year = {2026},
       note = {R package version 0.1.1,
          https://modes-cemi.github.io/dimControl/},
-      url = {https://github.com/modes-cemi/dimControl},
+      url = {https://github.com/modes-cemi/dimControl/},
     }

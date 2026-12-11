@@ -35,9 +35,9 @@ Functions for reconstructing and processing triangular meshes.
 - [`cleanMesh3d()`](https://modes-cemi.github.io/dimControl/reference/cleanMesh3d.md)
   : Clean a 3D mesh
 
-## Measurement and Comparison
+## Geometric Measurements
 
-Functions for geometric measurements, distances and angular comparisons.
+Functions for computing geometric distances and angles.
 
 - [`euclideanDistance()`](https://modes-cemi.github.io/dimControl/reference/euclideanDistance.md)
   : Compute the Euclidean distance between two points
@@ -73,13 +73,12 @@ simulated 3D point clouds.
   [`rtnorm()`](https://modes-cemi.github.io/dimControl/reference/TruncatedNormal.md)
   : Truncated normal distribution
 
-## Dimensional inspection
+## Dimensional Comparison and Inspection
 
-Functions for dimensional comparison and deviation analysis.
+Functions for comparing geometric measurements with reference values and
+visualizing dimensional deviations.
 
 - [`comparePoints()`](https://modes-cemi.github.io/dimControl/reference/comparePoints.md)
   : Compare 3D point coordinates
-- [`compareSegmentLengths()`](https://modes-cemi.github.io/dimControl/reference/compareSegmentLengths.md)
-  : Compare segment lengths
 - [`plotDeviations()`](https://modes-cemi.github.io/dimControl/reference/plotDeviations.md)
   : Plot deviations

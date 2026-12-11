@@ -17,11 +17,11 @@ Work in progress
 
 Useful links:
 
-- <https://github.com/modes-cemi/dimControl>
+- <https://github.com/modes-cemi/dimControl/>
 
 - <https://modes-cemi.github.io/dimControl/>
 
-- Report bugs at <https://github.com/modes-cemi/dimControl/issues>
+- Report bugs at <https://github.com/modes-cemi/dimControl/issues/>
 
 ## Author
 

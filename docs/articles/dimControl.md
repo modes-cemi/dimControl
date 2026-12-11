@@ -356,26 +356,35 @@ fshade3d(mesh, as.factor(component), legend.lab = "Component", legend.zoom = 1,
 
 ![](dimControl_files/figure-html/show-classified-components-1.png)
 
-## Vertical alignment
+## Rotation and translation
 
-The reconstructed surface may exhibit geometric deviations from the
-original CAD model due to the discretisation of the point cloud and the
-isosurface reconstruction process. These deviations may be more
-pronounced when using a coarse binning grid.
+In practice, the scanned surface may exhibit geometric deformations, and
+the reconstructed triangular mesh may require both rotation and
+translation to establish a common reference system.
 
-To establish a common vertical reference, the reconstructed mesh is
-translated along the Z axis using the median Z coordinate of the
-barycentres of the base triangles. This provides a robust estimate of
-the base height.
+When the base is planar, its orientation can be estimated by fitting a
+plane to its vertices. The normal vector of the fitted plane can be used
+to determine the rotation axis and angle required to orient the base
+parallel to the XY plane. This rotation can be applied using
+[`rotate3d()`](https://dmurdoch.github.io/rgl/dev/reference/matrices.html)
+from the `rgl` package.
+
+In this particular example, the point cloud was simulated without
+introducing deformations or rotations of the theoretical model.
+Therefore, only a translation along the Z axis is required.
+
+The median of the Z coordinates of the barycentres of the base triangles
+is used as a robust estimator of the vertical offset, reducing the
+influence of potential extreme values. The translation is performed
+using
+[`translate3d()`](https://dmurdoch.github.io/rgl/dev/reference/matrices.html)
+from the `rgl` package.
 
 ``` r
 orig_z <- median(bary[isBase, 3])
 mesh <- translate3d(mesh, 0, 0, -orig_z)
 bary[, 3] <- bary[, 3] - orig_z
 ```
-
-This translation preserves the shape and dimensions of the reconstructed
-mesh.
 
 ## Boundary extraction and processing
 
@@ -535,21 +544,22 @@ for (i in seq_len(4)) {
 
 ## Dimensional inspection results
 
-The reconstructed mesh can be used to evaluate the dimensions of the
-base against the reference CAD model. All coordinates and lengths are
-expressed in millimetres (mm).
+The reconstructed mesh is compared with the reference CAD model to
+evaluate the position of the base corners and the dimensions of the
+base. All coordinates, distances and lengths are expressed in
+millimetres (mm).
 
 ### Point coordinate comparison
 
-The nominal coordinates of the four base corners are obtained directly
-from the CAD model using
-[`detectCorners()`](https://modes-cemi.github.io/dimControl/reference/detectCorners.md).
-After vertical alignment, the reconstructed and nominal corner
-coordinates are compared using
+To evaluate the position of the reconstructed base corners relative to
+the CAD model, the four corresponding CAD corners are identified
+using[`detectCorners()`](https://modes-cemi.github.io/dimControl/reference/detectCorners.md).
+
+The corner coordinates are compared using
 [`comparePoints()`](https://modes-cemi.github.io/dimControl/reference/comparePoints.md),
-which computes the coordinate differences (DX, DY and DZ) as the
-reconstructed mesh coordinates minus the CAD coordinates, as well as the
-Euclidean distance between each pair of corresponding points.
+which computes the differences along the X, Y and Z axes (DX, DY and DZ)
+by subtracting the CAD coordinates from the reconstructed coordinates,
+as well as the Euclidean distance between corresponding corners.
 
 ``` r
 # Detect nominal CAD corners
@@ -574,7 +584,8 @@ knitr::kable(deviations, digits = 3,
 
 Coordinate deviations and Euclidean distances (mm).
 
-The coordinate deviations along the X, Y and Z axes are plotted using
+The coordinate deviations along the X, Y and Z axes are represented
+using
 [`plotDeviations()`](https://modes-cemi.github.io/dimControl/reference/plotDeviations.md).
 
 ``` r
@@ -589,67 +600,42 @@ plotDeviations(deviations, id = "Point", variables = c("DX", "DY", "DZ")) +
 
 ![](dimControl_files/figure-html/plot-point-deviations-1.png)
 
-After vertical alignment, the four reconstructed corners lie
-approximately 0.042 mm below their nominal CAD positions. The deviations
-along the X and Y axes indicate a slight expansion of the reconstructed
-base relative to the nominal CAD geometry.
+Following the translation along the Z axis, the four reconstructed
+corners lie approximately 0.042 mm below their nominal positions. The
+deviations along the X and Y axes indicate a slight expansion of the
+reconstructed base relative to the nominal CAD geometry.
 
 ### Base dimensions
 
-The lengths of the four sides of the base are compared using
-[`compareSegmentLengths()`](https://modes-cemi.github.io/dimControl/reference/compareSegmentLengths.md).
-The function computes the Euclidean distance between the endpoints of
-each side in both the reconstructed mesh and the reference CAD model.
-Length differences are calculated by subtracting the nominal CAD lengths
-from the reconstructed lengths.
+The lengths of the four sides of the base are computed as the Euclidean
+distances between adjacent corners and compared with the corresponding
+nominal CAD lengths.
 
 ``` r
-# Define base sides
-segments <- rbind(
-  AB = c("A", "B"),
-  BC = c("B", "C"),
-  CD = c("C", "D"),
-  DA = c("D", "A")
-)
+sides <- rbind(c("A", "B"), c("B", "C"), c("C", "D"), c("D", "A"))
+meshLengths <- as.matrix(dist(t(corners)))[sides]
+cadLengths <- as.matrix(dist(t(cornerCAD)))[sides]
 
-# Compare side lengths
-baseDimensions <- compareSegmentLengths(corners, cornerCAD, segments)
-
-knitr::kable(baseDimensions, digits = 3,
-  col.names = c("Side", "Mesh (mm)", "CAD (mm)", "Difference (mm)"),
-  caption = "Comparison of mesh and nominal CAD dimensions."
-)
+knitr::kable(data.frame(
+  Side = c("AB", "BC", "CD", "DA"),
+  Mesh = meshLengths,
+  CAD = cadLengths,
+  Difference = meshLengths - cadLengths
+), digits = 3, caption = "Comparison of base side lengths (mm).")
 ```
 
-| Side | Mesh (mm) | CAD (mm) | Difference (mm) |
-|:-----|----------:|---------:|----------------:|
-| AB   |   900.647 |      900 |           0.647 |
-| BC   |   500.800 |      500 |           0.800 |
-| CD   |   900.647 |      900 |           0.647 |
-| DA   |   500.800 |      500 |           0.800 |
+| Side |    Mesh | CAD | Difference |
+|:-----|--------:|----:|-----------:|
+| AB   | 900.647 | 900 |      0.647 |
+| BC   | 500.800 | 500 |      0.800 |
+| CD   | 900.647 | 900 |      0.647 |
+| DA   | 500.800 | 500 |      0.800 |
 
-Comparison of mesh and nominal CAD dimensions.
-
-Positive differences indicate dimensions larger than the nominal CAD
-values, whereas negative differences indicate smaller dimensions.
-
-The side length deviations are plotted using
-[`plotDeviations()`](https://modes-cemi.github.io/dimControl/reference/plotDeviations.md).
-
-``` r
-plotDeviations(baseDimensions, id = "Segment", variables = "Difference") +
-  ggplot2::labs(
-    title = "Side length deviations from the CAD model",
-    x = "Side",
-    y = "Length deviation (mm)"
-  )
-```
-
-![](dimControl_files/figure-html/plot-dimensional-deviations-1.png)
+Comparison of base side lengths (mm).
 
 All four sides of the reconstructed base are slightly longer than their
-nominal CAD counterparts, with deviations of approximately 0.647 mm
-along the X axis and 0.800 mm along the Y axis.
+nominal CAD counterparts, with length differences of approximately 0.647
+mm along the X axis and 0.800 mm along the Y axis.
 
 ## Further help
 

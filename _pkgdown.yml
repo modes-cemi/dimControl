@@ -39,10 +39,9 @@ reference:
     - boundingBox
     - addNormals2
     - cleanMesh3d
-  - title: "Measurement and Comparison"
+  - title: "Geometric Measurements"
     desc: >
-      Functions for geometric measurements, distances and angular
-      comparisons.
+      Functions for computing geometric distances and angles.
     contents:
     - euclideanDistance
     - surfaceDistance
@@ -61,12 +60,13 @@ reference:
     contents:
       - Triangular
       - TruncatedNormal
-  - title: Dimensional inspection
-    desc: Functions for dimensional comparison and deviation analysis.
+  - title: "Dimensional Comparison and Inspection"
+    desc: >
+      Functions for comparing geometric measurements with reference
+      values and visualizing dimensional deviations.
     contents:
-      - comparePoints
-      - compareSegmentLengths
-      - plotDeviations
+    - comparePoints
+    - plotDeviations
 
 
 

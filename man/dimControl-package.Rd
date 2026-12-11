@@ -26,9 +26,9 @@ Work in progress
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/modes-cemi/dimControl}
+  \item \url{https://github.com/modes-cemi/dimControl/}
   \item \url{https://modes-cemi.github.io/dimControl/}
-  \item Report bugs at \url{https://github.com/modes-cemi/dimControl/issues}
+  \item Report bugs at \url{https://github.com/modes-cemi/dimControl/issues/}
 }
 
 }
